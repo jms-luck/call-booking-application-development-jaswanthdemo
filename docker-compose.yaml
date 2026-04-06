@@ -1,0 +1,44 @@
+version: '2'
+
+services:
+  mongo-db:
+    image: mongo
+    ports:
+      - 27017:27017
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=mongoadmin 
+      - MONGO_INITDB_ROOT_PASSWORD=secret 
+      - MONGO_INITDB_DATABASE=my_db
+
+  user-api:
+    build: ./user-api
+    ports:
+      - 1004:1004
+    environment:
+      - MONGO_URL=mongodb+srv://meenachisundaresan24_db_user:1234567890@cjms.4wjj4nk.mongodb.net/
+      - ADMIN_EMAIL=admin@deekshithsn.co.in
+    depends_on:
+      - mongo-db
+
+  admin-api:
+    build: ./admin-api
+    ports:
+      - 1005:1004
+    environment:
+      - MONGO_URL=mongodb+srv://meenachisundaresan24_db_user:1234567890@cjms.4wjj4nk.mongodb.net/
+    depends_on:
+      - mongo-db
+
+  user-ui:
+    build: ./user-ui
+    ports:
+      - 3000:3000 
+    depends_on:
+      - user-api
+
+  admin-ui:
+    build: ./admin-ui
+    ports:
+      - 3001:3000
+    depends_on:
+      - admin-api
